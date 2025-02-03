@@ -1,5 +1,6 @@
+**/Browse.VC.db
+**/*.sqlite
 Debug/
-.vs/
 SpaceMonger.sln
 SpaceMonger.vcxproj
 SpaceMonger.vcxproj.filters
