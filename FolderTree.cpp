@@ -426,6 +426,8 @@ BOOL CFolder::LoadFolder(CFolderTree *tree, char *name, ui32 namelen, ui64 clust
 						OPEN_EXISTING, FILE_FLAG_OPEN_REPARSE_POINT, 0);
 
 			// Retrieve the reparse information for the object.
+      static const int MAX_REPARSE_SIZE = 17000;
+
 			BYTE reparseBuffer[MAX_REPARSE_SIZE];
 			PREPARSE_GUID_DATA_BUFFER reparseInfo = (PREPARSE_GUID_DATA_BUFFER)reparseBuffer;
 			DWORD returnedLength;
@@ -439,7 +441,11 @@ BOOL CFolder::LoadFolder(CFolderTree *tree, char *name, ui32 namelen, ui64 clust
 				// that failing to factor it into the overall size computations will not
 				// yield invalid results.
 				ULONG msresult = IsReparseTagMicrosoft(reparseInfo->ReparseTag);
-				if (msresult) {
+				if (msresult) 
+        {
+          // See https://sourceware.org/pipermail/cygwin-developers/2000-June/001942.html
+          // https://github.com/LGA1150/ntfs3-oot/blob/master/ntfs.h
+          static const int IO_REPARSE_TAG_SYMBOLIC_LINK = 0;
 					switch (reparseInfo->ReparseTag) {
 					case 0x80000000|IO_REPARSE_TAG_SYMBOLIC_LINK:
 					case IO_REPARSE_TAG_MOUNT_POINT:
